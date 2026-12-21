@@ -1,0 +1,293 @@
+.cover {
+  --wash: #fbe0e6;
+}
+
+.gallery {
+  min-width: 0;
+  width: min(100%, 540px);
+  margin-inline: auto;
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7%;
+  background: var(--stage, var(--wash));
+  padding: 7%;
+  border-radius: 8px;
+}
+
+.phones:has(> button:only-of-type, > .preview:only-of-type) {
+  grid-template-columns: min(68%, 230px);
+  justify-content: center;
+}
+
+.phones > button,
+.preview > .scrollPhone,
+.cover > button {
+  aspect-ratio: 880/1912;
+}
+
+.preview {
+  position: relative;
+  min-width: 0;
+}
+
+.scrollCue {
+  position: absolute;
+  left: calc(100% + 8%);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--primary);
+}
+
+.track {
+  width: 4px;
+  height: 72px;
+  background: #7640a92b;
+  border-radius: 4px;
+}
+
+.track span {
+  display: block;
+  height: 33.333%;
+  border-radius: inherit;
+  background: currentColor;
+}
+
+.scrollCue button,
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: var(--rule);
+  cursor: pointer;
+  outline-offset: 3px;
+}
+
+.scrollCue button:is(:hover, :focus-visible),
+.close:is(:hover, :focus-visible) {
+  background: var(--primary);
+  color: white;
+}
+
+html:has(.phoneViewer[open]) {
+  overflow: hidden;
+}
+
+.phoneViewer[open] {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--primary);
+}
+
+.phoneViewer .preview {
+  width: min(440px, (100dvh - 48px) * 880 / 1912, 100vw - 144px);
+}
+
+.phoneViewer .scrollPhone {
+  border-width: 7px;
+  overscroll-behavior: contain;
+  translate: none;
+}
+
+.phoneViewer .scrollPhone > img {
+  position: static;
+  height: auto;
+}
+
+.phoneViewer .scrollCue {
+  left: calc(100% + 16px);
+  color: #683497;
+}
+
+.phoneViewer .track {
+  background: #ffffff38;
+}
+
+.phoneViewer .track span {
+  background: #d8b4fe;
+}
+
+.close {
+  position: absolute;
+  right: 16px;
+  top: max(20px, env(safe-area-inset-top));
+}
+
+@media (max-width: 560px) {
+  .phoneViewer[open] {
+    padding-right: 48px;
+  }
+
+  .phoneViewer .preview {
+    width: min((100dvh - 48px) * 880 / 1912, 100vw - 80px);
+  }
+
+  .phoneViewer .scrollCue {
+    left: calc(100% + 12px);
+  }
+
+  .close {
+    right: 12px;
+  }
+}
+
+.preview > .scrollPhone {
+  container-type: inline-size;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #f5f0e5;
+  outline-offset: 5px;
+}
+
+/* Wildbloom's navigation occupies the bottom 144px of an 880px-wide screen. */
+.scrollPhone {
+  --nav-height: calc(100cqw * var(--phone-nav-ratio, 144 / 880));
+}
+
+.phoneNav {
+  position: sticky;
+  bottom: 0;
+  height: var(--nav-height);
+  margin-top: calc(-1 * var(--nav-height));
+  background: #f5f0e5 center bottom / 100% auto no-repeat;
+  pointer-events: none;
+}
+
+.scrollPhone > button > img {
+  position: static;
+  height: auto;
+}
+
+.preview > .scrollPhone > button > span {
+  position: sticky;
+  bottom: calc(var(--nav-height) + 8px);
+  margin: calc(-36px - var(--nav-height)) 12% calc(var(--nav-height) + 8px) auto;
+}
+
+.scrollPhone:has(> button:focus-visible) {
+  outline: 2px solid var(--primary);
+}
+
+.step {
+  padding-block: 38px;
+  align-items: center;
+  border-top: var(--rule);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.step:nth-child(even) {
+  --stage: var(--mint);
+}
+
+.step.lineup {
+  row-gap: 28px;
+}
+
+.lineup .artwork {
+  grid-column: 1 / -1;
+}
+
+.details {
+  margin-top: 24px;
+  container-type: inline-size;
+}
+
+.artwork {
+  display: grid;
+  gap: 14px;
+}
+
+.artwork > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  padding: 10px 6px 10px 10px;
+  background: #f6f3ea;
+  border: var(--rule);
+  border-radius: 8px;
+}
+
+.details .artwork > button:only-of-type {
+  height: min(126cqw, 450px);
+}
+
+.artwork > button > img {
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.artwork > button > span {
+  position: static;
+  width: 32px;
+  height: 32px;
+  align-self: end;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 50%;
+  outline-offset: 2px;
+}
+
+.controls button:not([aria-pressed]) {
+  background: white;
+  border: var(--rule);
+}
+
+.controls button[aria-pressed]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cec1d6;
+}
+
+.controls button:hover {
+  color: var(--primary);
+  background: var(--wash);
+}
+
+.controls button[aria-pressed="true"]::before {
+  background: var(--primary);
+}
+
+.tickets {
+  --stage: #fbe0e6;
+}
+
+.tickets figure dd {
+  margin-top: 0;
+  color: inherit;
+}
+
+@media (max-width: 760px) {
+  .step {
+    padding-block: 28px;
+  }
+}

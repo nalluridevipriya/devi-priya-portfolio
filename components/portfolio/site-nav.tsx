@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
+import { RiArrowRightUpLine } from "@remixicon/react"
 
 import { cn } from "@/lib/utils"
 
@@ -32,7 +33,7 @@ function isNavItemActive(
   }
 }
 
-export function SiteNav() {
+export function SiteNav({ availability }: { availability: string }) {
   const pathname = usePathname()
   const [homeSection, setHomeSection] = useState<string | null>(null)
   const activeHomeSection = pathname === "/" ? homeSection : null
@@ -138,7 +139,11 @@ export function SiteNav() {
   }, [pathname])
 
   return (
-    <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7 lg:gap-x-8">
+    <nav className="flex items-center gap-3 text-[0.8125rem] font-semibold max-[350px]:gap-2 max-[350px]:text-xs sm:gap-7 sm:text-[0.9375rem] lg:gap-9">
+      <span className="mr-5 hidden items-center gap-2.5 text-sm font-medium lg:flex">
+        <span className="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
+        {availability}
+      </span>
       {navigation.map((item) => {
         const isActive = isNavItemActive(
           item.label,
@@ -161,13 +166,21 @@ export function SiteNav() {
             }
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "inline-flex items-center rounded-full border px-3.5 py-1.5 text-[0.8125rem] font-medium tracking-[0.01em] transition-colors duration-300 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30 sm:text-sm",
-              isActive
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-transparent text-foreground/65 hover:border-primary hover:text-foreground"
+              "inline-flex items-center gap-2 py-2 transition-colors focus-visible:outline-2",
+              isContact
+                ? "rounded-full bg-primary px-3 font-bold text-primary-foreground hover:bg-primary/90 sm:px-5 sm:py-2.5"
+                : isActive
+                  ? "text-primary"
+                  : "hover:text-primary"
             )}
           >
             {item.label}
+            {isContact && (
+              <RiArrowRightUpLine
+                className="hidden size-4 sm:block"
+                aria-hidden="true"
+              />
+            )}
           </Link>
         )
       })}

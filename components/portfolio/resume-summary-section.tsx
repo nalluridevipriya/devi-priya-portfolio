@@ -12,7 +12,7 @@ type ResumeListItem = (typeof resumeSections)[number]["items"][number]
 function ResumeSectionLabel({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-3">
-      <h3 className="shrink-0 text-[0.6875rem] font-semibold uppercase tracking-[0.28em] text-primary">
+      <h3 className="shrink-0 text-[0.8125rem] font-semibold uppercase tracking-[0.28em] text-primary">
         {title}
       </h3>
       <span aria-hidden className="h-px flex-1 bg-border/80" />
@@ -53,14 +53,14 @@ export function ResumeSummarySection({ className }: { className?: string }) {
   return (
     <section className={cn("space-y-10 sm:space-y-12", className)}>
       <div className="mx-auto max-w-3xl space-y-3 text-center">
-        <h2 className="font-heading text-3xl font-light leading-tight tracking-[-0.03em] text-foreground sm:text-[2rem]">
+        <h2 className="font-heading text-[1.5rem] font-light leading-tight tracking-[-0.03em] text-foreground sm:text-[1.75rem]">
           {resumeQuickLook.titlePrefix}{" "}
           <span className="font-heading italic text-primary">{resumeQuickLook.titleAccent}</span>
           <span aria-hidden className="ml-1.5 inline-block text-primary">
             ✦
           </span>
         </h2>
-        <p className="text-sm italic leading-6 text-muted-foreground">{resumeQuickLook.subtitle}</p>
+        <p className="text-sm font-medium italic leading-6 text-muted-foreground">{resumeQuickLook.subtitle}</p>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">

@@ -49,18 +49,19 @@
 }
 
 :root {
-  --background: #fbf5f1;
-  --foreground: #2d2824;
+  --background: #f8f5f0;
+  --foreground: #211b26;
   --card: rgb(255 252 250 / 0.92);
   --card-foreground: #2d2824;
   --popover: #fffaf7;
   --popover-foreground: #2d2824;
-  --primary: #593e5f;
-  --primary-foreground: #f7f4f8;
+  --primary: #593E5F;
+  --sunshine: #ffcd3f;
+  --primary-foreground: #fff;
   --secondary: #45455d;
   --secondary-foreground: #edeef4;
   --muted: #f0e8e2;
-  --muted-foreground: #6b6560;
+  --muted-foreground: #59534f;
   --accent: #ebe2dc;
   --accent-foreground: #2d2824;
   --destructive: oklch(0.66 0.185 27.8);
@@ -127,8 +128,12 @@
   }
 
   body {
-    @apply relative min-h-screen bg-background text-foreground;
-    --grid-dot: #bcb2aa;
+    @apply relative min-h-screen bg-background font-medium text-foreground;
+    --grid-dot: #cfc6d2;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    @apply font-normal;
   }
 
   .dark body {
@@ -142,8 +147,8 @@
     z-index: 0;
     pointer-events: none;
     background-color: var(--background);
-    background-image: radial-gradient(circle, var(--grid-dot) 0.5px, transparent 0.5px);
-    background-size: 40px 40px;
+    background-image: radial-gradient(circle, var(--grid-dot) 0.8px, transparent 1px);
+    background-size: 26px 26px;
     background-position: 0 0;
   }
 
@@ -193,264 +198,24 @@
     animation: accordion-up 0.2s ease-out;
   }
 
-  @keyframes hero-photo-enter {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 28px, 0) scale(0.84);
-      filter: blur(8px);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: blur(0);
-    }
+  .header-spacer:not(:has(+ div .portfolio-home)) {
+    margin-bottom: 2.5rem;
   }
 
-  @keyframes hero-photo-float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    25% {
-      transform: translate3d(5px, -10px, 0);
-    }
-    50% {
-      transform: translate3d(-4px, -16px, 0);
-    }
-    75% {
-      transform: translate3d(-6px, -8px, 0);
-    }
+  .portfolio-home > section {
+    padding-inline: 0;
   }
 
-  @keyframes hero-photo-float-slow {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    33% {
-      transform: translate3d(-7px, -12px, 0);
-    }
-    66% {
-      transform: translate3d(6px, -18px, 0);
-    }
-  }
-
-  @keyframes hero-pill-float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) rotate(-4deg) scale(1);
-    }
-    25% {
-      transform: translate3d(6px, -12px, 0) rotate(3deg) scale(1.04);
-    }
-    50% {
-      transform: translate3d(-3px, -18px, 0) rotate(5deg) scale(1.06);
-    }
-    75% {
-      transform: translate3d(-6px, -10px, 0) rotate(-2deg) scale(1.03);
-    }
-  }
-
-  @keyframes hero-pill-glow {
-    0%,
-    100% {
-      filter: brightness(1);
-      opacity: 0.92;
-    }
-    50% {
-      filter: brightness(1.2);
-      opacity: 1;
-    }
-  }
-
-  @keyframes hero-pill-plus {
-    0%,
-    100% {
-      transform: scale(1) rotate(0deg);
-      opacity: 0.75;
-    }
-    50% {
-      transform: scale(1.35) rotate(90deg);
-      opacity: 1;
-    }
-  }
-
-  @keyframes hero-accent-line {
-    0%,
-    100% {
-      stroke-dashoffset: 42;
-      opacity: 0.35;
-    }
-    45%,
-    55% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
-  }
-
-  @keyframes hero-status-dot {
-    0%,
-    100% {
-      transform: scale(1);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-    }
-    50% {
-      transform: scale(1.15);
-      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.08);
-    }
-  }
-
-  @keyframes hero-status-label {
-    0%,
-    100% {
-      opacity: 0.72;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes hero-name-segment-in {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 0.72em, 0) scale(0.96);
-      filter: blur(10px);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: blur(0);
-    }
-  }
-
-  @keyframes hero-name-accent-enter {
-    0% {
-      opacity: 0;
-      transform: translate3d(8px, 6px, 0) scale(0.82) rotate(-8deg);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-    }
-  }
-
-  @keyframes hero-name-accent-draw {
-    0% {
-      stroke-dashoffset: 42;
-      opacity: 0.2;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
-  }
-
-  @keyframes hero-name-footer-in {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 16px, 0);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @keyframes hero-sticky-note-float {
-    0%,
-    100% {
-      transform: rotate(4deg) translate3d(0, 0, 0);
-    }
-    50% {
-      transform: rotate(4.5deg) translate3d(0, -5px, 0);
-    }
-  }
-
-  .hero-name-segment {
-    animation: hero-name-segment-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-    will-change: transform, opacity, filter;
-  }
-
-  .hero-name-accent {
-    animation: hero-name-accent-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-    transform-origin: bottom left;
-  }
-
-  .hero-name-accent-line {
-    stroke-dasharray: 42;
-    animation:
-      hero-name-accent-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
-      hero-accent-line 3.2s ease-in-out infinite;
-  }
-
-  .hero-name-footer {
-    animation: hero-name-footer-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
-  }
-
-  .hero-sticky-note {
-    position: relative;
-    z-index: 0;
-    width: fit-content;
-    max-width: min(100%, 20rem);
-    background: color-mix(in oklab, var(--primary) 12%, var(--card));
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.55) inset,
-      2px 4px 0 rgb(89 62 95 / 0.06),
-      5px 9px 0 rgb(45 40 36 / 0.04),
-      8px 14px 22px -8px rgb(45 40 36 / 0.18);
-    transform: rotate(4deg);
-    transform-origin: center center;
-    animation: hero-sticky-note-float 4.5s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .hero-sticky-note-text {
-    position: relative;
-    z-index: 2;
-    margin: 0;
-    padding: 0.95rem 1rem 2.3rem;
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    line-height: 1.65;
-    text-align: left;
-    color: var(--muted-foreground);
-  }
-
-  .hero-sticky-note::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    z-index: 1;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 0 0 1.65rem 1.65rem;
-    border-color: transparent transparent color-mix(in oklab, var(--primary) 38%, var(--muted))
-      transparent;
-    filter: drop-shadow(1px -2px 2px rgb(45 40 36 / 0.1));
-    pointer-events: none;
-  }
-
-  .hero-sticky-note::after {
-    content: "";
-    position: absolute;
-    left: 0.2rem;
-    bottom: -0.35rem;
-    z-index: -1;
-    width: 2rem;
-    height: 0.5rem;
-    border-radius: 9999px;
-    background: rgb(45 40 36 / 0.1);
-    filter: blur(3px);
-    transform: rotate(-10deg);
-    pointer-events: none;
-  }
-
-  @media (min-width: 640px) {
-    .hero-sticky-note {
-      max-width: 24rem;
-    }
+  .portfolio-home > #about {
+    --foreground: #2d2824;
+    --primary-foreground: #f7f4f8;
+    --muted: #f0e8e2;
+    padding: 20px;
+    font-weight: 400;
+    color: var(--foreground);
+    background: #fbf5f1;
+    box-shadow: 0 0 0 100vmax #fbf5f1;
+    clip-path: inset(0 -100vmax);
   }
 
   .about-sticky-note-wrap {
@@ -521,6 +286,72 @@
     box-shadow: 0 2px 5px rgb(45 40 36 / 0.1);
     transform: translateX(-50%) rotate(3deg);
     pointer-events: none;
+  }
+
+  @keyframes about-polaroid-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    25% {
+      transform: translate3d(4px, -8px, 0);
+    }
+    50% {
+      transform: translate3d(-3px, -14px, 0);
+    }
+    75% {
+      transform: translate3d(-5px, -6px, 0);
+    }
+  }
+
+  @keyframes about-polaroid-float-alt {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    33% {
+      transform: translate3d(-6px, -10px, 0);
+    }
+    66% {
+      transform: translate3d(5px, -16px, 0);
+    }
+  }
+
+  .about-polaroid {
+    width: 100%;
+    will-change: transform;
+  }
+
+  .about-polaroid-frame {
+    background: color-mix(in oklab, var(--primary) 12%, var(--primary-foreground));
+    padding: 0.5rem 0.5rem 2.35rem;
+    border: 1px solid color-mix(in oklab, var(--primary) 26%, transparent);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.55) inset,
+      0 10px 24px -14px rgb(89 62 95 / 0.3),
+      0 16px 32px -18px rgb(89 62 95 / 0.14);
+  }
+
+  .about-polaroid-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--primary) 10%, var(--muted));
+  }
+
+  .about-polaroid-float {
+    animation: about-polaroid-float 5.2s ease-in-out infinite;
+  }
+
+  .about-polaroid-float-alt {
+    animation: about-polaroid-float-alt 5.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-polaroid-float,
+    .about-polaroid-float-alt {
+      animation: none;
+    }
   }
 
   .about-sticky-note-body {
@@ -637,141 +468,9 @@
     border: 1px solid rgb(89 62 95 / 0.12);
   }
 
-  @keyframes about-polaroid-float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    25% {
-      transform: translate3d(4px, -8px, 0);
-    }
-    50% {
-      transform: translate3d(-3px, -14px, 0);
-    }
-    75% {
-      transform: translate3d(-5px, -6px, 0);
-    }
-  }
-
-  @keyframes about-polaroid-float-alt {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    33% {
-      transform: translate3d(-6px, -10px, 0);
-    }
-    66% {
-      transform: translate3d(5px, -16px, 0);
-    }
-  }
-
-  .about-polaroid {
-    width: 100%;
-    will-change: transform;
-  }
-
-  .about-polaroid-frame {
-    background: color-mix(in oklab, var(--primary) 12%, var(--primary-foreground));
-    padding: 0.5rem 0.5rem 2.35rem;
-    border: 1px solid color-mix(in oklab, var(--primary) 26%, transparent);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.55) inset,
-      0 10px 24px -14px rgb(89 62 95 / 0.3),
-      0 16px 32px -18px rgb(89 62 95 / 0.14);
-  }
-
-  .about-polaroid-photo {
-    position: relative;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: color-mix(in oklab, var(--primary) 10%, var(--muted));
-  }
-
-  .about-polaroid-float {
-    animation: about-polaroid-float 5.2s ease-in-out infinite;
-  }
-
-  .about-polaroid-float-alt {
-    animation: about-polaroid-float-alt 5.8s ease-in-out infinite;
-  }
-
-  .hero-photo-enter {
-    animation: hero-photo-enter 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    will-change: transform, opacity, filter;
-  }
-
-  .hero-photo-float {
-    animation: hero-photo-float 4.2s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .hero-photo-float-alt {
-    animation: hero-photo-float 4.2s ease-in-out infinite reverse;
-    will-change: transform;
-  }
-
-  .hero-photo-float-slow {
-    animation: hero-photo-float-slow 5.4s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .hero-pill-float {
-    animation:
-      hero-pill-float 2.8s ease-in-out infinite,
-      hero-pill-glow 2.2s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .hero-pill-float-alt {
-    animation:
-      hero-pill-float 2.8s ease-in-out infinite reverse,
-      hero-pill-glow 2.2s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .hero-pill-plus {
-    display: inline-block;
-    animation: hero-pill-plus 2.2s ease-in-out infinite;
-  }
-
-  .hero-accent-line {
-    stroke-dasharray: 42;
-    animation: hero-accent-line 3.2s ease-in-out infinite;
-  }
-
-  .hero-status-dot {
-    animation: hero-status-dot 2.4s ease-in-out infinite;
-  }
-
-  .hero-status-label {
-    animation: hero-status-label 2.4s ease-in-out infinite;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .hero-pill-float,
-    .hero-pill-float-alt,
-    .hero-pill-plus,
-    .hero-accent-line,
-    .hero-status-dot,
-    .hero-status-label,
-    .hero-name-segment,
-    .hero-name-accent,
-    .hero-name-accent-line,
-    .hero-name-footer,
-    .hero-sticky-note,
-    .hero-photo-enter,
-    .hero-photo-float,
-    .hero-photo-float-alt,
-    .hero-photo-float-slow,
-    .about-polaroid-float,
-    .about-polaroid-float-alt {
-      animation: none;
-    }
-
-    .hero-name-accent-line {
-      stroke-dashoffset: 0;
-      opacity: 1;
+    html.scroll-smooth {
+      scroll-behavior: auto;
     }
   }
 

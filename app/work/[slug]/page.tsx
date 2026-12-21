@@ -17,8 +17,16 @@ import { QuantitativeResearchSection } from "@/components/portfolio/quantitative
 import { ScreenDesignFlow } from "@/components/portfolio/screen-design-flow"
 import { SectionHeading } from "@/components/portfolio/section-heading"
 import { SiteShell } from "@/components/portfolio/site-shell"
+import { FestivalAdminBrief } from "@/components/portfolio/festival-admin-brief"
+import { FestivalAttendeeBrief } from "@/components/portfolio/festival-attendee-brief"
+import { LabraryStudy } from "@/components/portfolio/labrary-study"
+import { ReflectionStudy } from "@/components/portfolio/reflection-study"
+import { HealthcareStudy } from "@/components/portfolio/healthcare-study"
+import { AdminStudy } from "@/components/portfolio/admin-study"
+import { ArizonaStudy } from "@/components/portfolio/arizona-study"
 import { Button } from "@/components/ui/button"
 import {
+  type CaseStudy,
   caseStudies,
   getAdjacentCaseStudies,
   getCaseStudyBySlug,
@@ -67,8 +75,50 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   return (
     <SiteShell>
-      <ProjectHero caseStudy={caseStudy} centered />
+      {"gameHref" in caseStudy ? (
+        <ReflectionStudy />
+      ) : "prototypeHref" in caseStudy ? (
+        <LabraryStudy />
+      ) : "experience" in caseStudy && caseStudy.experience === "admin" ? (
+        <FestivalAdminBrief project={caseStudy} />
+      ) : "experience" in caseStudy ? (
+        <FestivalAttendeeBrief project={caseStudy} />
+      ) : slug === "healthcare-management-app" ? (
+        <HealthcareStudy study={caseStudy} />
+      ) : slug === "admin-dashboard-and-ad-management" ? (
+        <AdminStudy study={caseStudy} />
+      ) : slug === "arizona-science-center" ? (
+        <ArizonaStudy study={caseStudy} />
+      ) : (
+        <>
+          <ProjectHero caseStudy={caseStudy} centered />
+          <CaseStudyDetails caseStudy={caseStudy} />
+        </>
+      )}
 
+      <ProjectNav previous={previous} next={next} />
+
+      <section id="contact">
+        <CtaRow
+          title="Let's Connect"
+          description="I would love to hear from you whether it is about design or new opportunities. Always excited to connect and share ideas."
+          primaryAction={{
+            href: profile.linkedinHref ?? profile.resumeHref,
+            label: "LinkedIn",
+          }}
+          secondaryAction={{
+            href: `mailto:${profile.email}`,
+            label: "Email Devi",
+          }}
+        />
+      </section>
+    </SiteShell>
+  )
+}
+
+function CaseStudyDetails({ caseStudy }: { caseStudy: CaseStudy }) {
+  return (
+    <>
       <section className="space-y-5">
         <div className="flex flex-col gap-5">
           <SectionHeading
@@ -174,7 +224,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   aria-label={
                     caseStudy.screenDesignsFigmaLabel ?? "Open Figma Prototype"
                   }
-                  className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[0_14px_30px_-18px_rgb(89_62_95_/_0.85)] transition-colors duration-300 hover:bg-primary/90"
+                  className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2 text-sm font-bold text-primary-foreground shadow-[0_14px_30px_-18px_rgb(89_62_95_/_0.85)] transition-colors duration-300 hover:bg-primary/90"
                 >
                   <Image
                     src="/skills/figma.svg"
@@ -205,7 +255,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={link.label}
-                    className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[0_14px_30px_-18px_rgb(89_62_95_/_0.85)] transition-colors duration-300 hover:bg-primary/90"
+                    className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2 text-sm font-bold text-primary-foreground shadow-[0_14px_30px_-18px_rgb(89_62_95_/_0.85)] transition-colors duration-300 hover:bg-primary/90"
                   >
                     <Image
                       src="/skills/figma.svg"
@@ -301,22 +351,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </div>
       </section>
 
-      <ProjectNav previous={previous} next={next} />
-
-      <section id="contact">
-        <CtaRow
-          title="Let's Connect"
-          description="I would love to hear from you whether it is about design or new opportunities. Always excited to connect and share ideas."
-          primaryAction={{
-            href: profile.linkedinHref ?? profile.resumeHref,
-            label: "LinkedIn",
-          }}
-          secondaryAction={{
-            href: `mailto:${profile.email}`,
-            label: "Email Devi",
-          }}
-        />
-      </section>
-    </SiteShell>
+    </>
   )
 }

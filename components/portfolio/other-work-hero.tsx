@@ -20,7 +20,7 @@ export function OtherWorkHero({ work, centered = false }: OtherWorkHeroProps) {
         </p>
         <h1
           className={cn(
-            "max-w-4xl font-heading text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] tracking-[-0.04em] text-foreground",
+            "max-w-4xl font-heading text-[clamp(2rem,1.5rem+1.5vw,2.75rem)] leading-[1.08] tracking-[-0.04em] text-foreground",
             centered && "mx-auto text-center"
           )}
         >

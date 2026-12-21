@@ -1,11 +1,11 @@
 import Link from "next/link"
 import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react"
 
-import type { CaseStudy } from "@/lib/content/portfolio"
+import type { PortfolioProject } from "@/lib/content/portfolio"
 
 type ProjectNavProps = {
-  previous?: CaseStudy
-  next?: CaseStudy
+  previous?: PortfolioProject
+  next?: PortfolioProject
 }
 
 export function ProjectNav({ previous, next }: ProjectNavProps) {

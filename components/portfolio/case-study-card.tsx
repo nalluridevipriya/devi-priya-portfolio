@@ -60,7 +60,7 @@ export function CaseStudyCard({
           </div>
           <Link
             href={`/work/${caseStudy.slug}`}
-            className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/85 px-4 py-2 text-sm font-medium text-foreground transition-transform duration-300 group-hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/85 px-4 py-2 text-sm font-bold text-foreground transition-transform duration-300 group-hover:-translate-y-0.5"
           >
             Read case study
             <RiArrowRightUpLine className="size-4" />

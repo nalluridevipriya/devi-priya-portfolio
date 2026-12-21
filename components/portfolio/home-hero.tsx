@@ -1,198 +1,92 @@
-import { cn } from "@/lib/utils"
-import type { SiteProfile } from "@/lib/content/portfolio"
+"use client"
+
+import { useState } from "react"
+import Image from "next/image"
+
+import type { HeroPhoto, SiteProfile } from "@/lib/content/portfolio"
+import styles from "./home-hero.module.css"
 
 type HomeHeroProps = {
-  profile: Pick<
-    SiteProfile,
-    "name" | "heroPills" | "heroOpenToLabel" | "heroHeadline"
-  >
+  name: SiteProfile["name"]
+  photos: HeroPhoto[]
 }
 
-type HeroPillProps = {
-  label: string
-  variant: "primary" | "secondary"
-  motion?: "default" | "alt"
-  className?: string
-  animationDelay?: string
-  plusDelay?: string
-}
-
-function HeroPill({
-  label,
-  variant,
-  motion = "default",
-  className,
-  animationDelay = "0s",
-  plusDelay = "0s",
-}: HeroPillProps) {
+function Snapshots({ photos }: Pick<HomeHeroProps, "photos">) {
+  const [index, setIndex] = useState(0)
   return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 font-sans text-[0.6875rem] leading-none font-medium not-italic shadow-sm backdrop-blur-sm sm:px-3.5 sm:text-xs",
-        motion === "alt" ? "hero-pill-float-alt" : "hero-pill-float",
-        variant === "primary"
-          ? "border-primary/45 bg-primary/15 text-primary shadow-[0_10px_28px_-14px_rgba(89,62,95,0.35)]"
-          : "border-secondary/50 bg-secondary/15 text-secondary shadow-[0_10px_28px_-14px_rgba(69,69,93,0.3)]",
-        className
-      )}
-      style={{ animationDelay }}
+    <button
+      className={styles.stack}
+      type="button"
+      onClick={() => setIndex((current) => (current + 1) % photos.length)}
+      aria-label="Show next photo of Devi"
+      title="Next photo"
     >
-      <span
-        className={cn(
-          "hero-pill-plus",
-          variant === "primary" ? "text-primary/75" : "text-secondary/75"
-        )}
-        style={{ animationDelay: plusDelay }}
-      >
-        +
+      <span className={styles.print} key={index}>
+        <span className={styles.photo}>
+          <Image
+            src={photos[index].src}
+            alt={photos[index].alt}
+            fill
+            sizes="220px"
+            loading="eager"
+            draggable={false}
+          />
+        </span>
+        <span className={styles.caption}>That’s me!</span>
       </span>
-      {label}
-    </span>
+      <Image
+        src="/hero/daisy.webp"
+        alt=""
+        width={100}
+        height={100}
+        className={styles.daisy}
+      />
+      <span className="sr-only" aria-live="polite">
+        {photos[index].alt}
+      </span>
+    </button>
   )
 }
 
-function AnimatedNameSegment({
-  children,
-  className,
-  delayMs,
-}: {
-  children: React.ReactNode
-  className?: string
-  delayMs: number
-}) {
+export function HomeHero({ name, photos }: HomeHeroProps) {
+  const [first, middle] = name.split(" ")
   return (
-    <span
-      className={cn("hero-name-segment inline text-[60px]", className)}
-      style={{ animationDelay: `${delayMs}ms` }}
-    >
-      {children}
-    </span>
-  )
-}
-
-function heroNameNodes(fullName: string) {
-  const wordStaggerMs = 120
-  const parts = fullName.trim().split(/\s+/)
-
-  if (parts.length >= 3) {
-    const [first, second, ...rest] = parts
-    const restPrefix = rest.slice(0, -1).join(" ")
-    const lastWord = rest[rest.length - 1] ?? ""
-
-    return (
-      <>
-        <AnimatedNameSegment delayMs={0} className="text-foreground">
-          {first}{" "}
-        </AnimatedNameSegment>
-        <AnimatedNameSegment
-          delayMs={wordStaggerMs}
-          className="text-foreground italic"
-        >
-          {second}{" "}
-        </AnimatedNameSegment>
-        {restPrefix ? (
-          <AnimatedNameSegment
-            delayMs={wordStaggerMs * 2}
-            className="text-foreground"
-          >
-            {restPrefix}{" "}
-          </AnimatedNameSegment>
-        ) : null}
-        <AnimatedNameSegment
-          delayMs={wordStaggerMs * (restPrefix ? 3 : 2)}
-          className="text-foreground"
-        >
-          {lastWord}
-        </AnimatedNameSegment>
-      </>
-    )
-  }
-
-  if (parts.length === 2) {
-    return (
-      <>
-        <AnimatedNameSegment delayMs={0} className="text-foreground">
-          {parts[0]}{" "}
-        </AnimatedNameSegment>
-        <AnimatedNameSegment
-          delayMs={wordStaggerMs}
-          className="text-foreground italic"
-        >
-          {parts[1]}
-        </AnimatedNameSegment>
-      </>
-    )
-  }
-
-  return (
-    <AnimatedNameSegment delayMs={0} className="text-foreground">
-      {parts[0] ?? fullName}
-    </AnimatedNameSegment>
-  )
-}
-
-export function HomeHero({ profile }: HomeHeroProps) {
-  return (
-    <div className="relative mx-auto w-full max-w-5xl overflow-visible px-2 pt-1 sm:px-4">
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-4 sm:px-6">
-        <div className="flex w-full justify-end pt-6 pr-2 sm:pt-8 sm:pr-6 md:pt-9 md:pr-8">
-          <HeroPill
-            label={profile.heroPills[0]}
-            variant="primary"
-            animationDelay="0s"
-            plusDelay="0.15s"
-          />
-        </div>
-
-        <div className="relative mt-3 flex w-full justify-center sm:mt-4">
-          <div className="relative inline-block">
-            <div className="absolute bottom-full left-0 mb-2 sm:mb-2.5">
-              <HeroPill
-                label={profile.heroPills[2]}
-                variant="primary"
-                motion="alt"
-                animationDelay="0.3s"
-                plusDelay="0.45s"
-              />
-            </div>
-            <h1 className="hero-name text-center font-heading text-[clamp(1.625rem,4.2vw,3.25rem)] leading-none font-medium tracking-[-0.03em] text-balance text-foreground">
-              {heroNameNodes(profile.name)}
-            </h1>
-          </div>
-        </div>
-
-        <div className="mt-3 flex w-full justify-start pl-2 sm:mt-4 sm:pl-6 md:pl-8">
-          <HeroPill
-            label={profile.heroPills[1]}
-            variant="secondary"
-            motion="alt"
-            animationDelay="0.6s"
-            plusDelay="0.9s"
-          />
-        </div>
-
-        <div className="hero-name-footer mx-auto mt-5 flex w-full max-w-2xl flex-col gap-4 px-1 sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 md:mt-7">
-          <div className="flex shrink-0 items-center gap-2.5 self-start">
-            <span className="hero-status-dot inline-block size-2 shrink-0 rounded-full bg-emerald-500" />
-            <span className="hero-status-label text-sm text-muted-foreground">
-              {profile.heroOpenToLabel}
-            </span>
-          </div>
-          <div className="hero-sticky-note-wrap flex shrink-0 flex-col items-end gap-2 self-end sm:gap-2.5">
-            <HeroPill
-              label={profile.heroPills[3]}
-              variant="secondary"
-              motion="alt"
-              animationDelay="0.75s"
-              plusDelay="1.05s"
-              className="relative -top-[10px]"
-            />
-            <div className="hero-sticky-note">
-              <p className="hero-sticky-note-text">{profile.heroHeadline}</p>
-            </div>
-          </div>
-        </div>
+    <section className={styles.hero}>
+      <div className={styles.intro}>
+        <h1 aria-label={`Hi, I’m ${name}`}>
+          <span className={styles.greeting}>Hi, I’m</span>
+          {first} <em>{middle}</em>
+        </h1>
+        <p>
+          I’m a <strong>UX designer</strong> with a background in spatial
+          design.{" "}
+          <span>
+            I turn complex workflows into clear, intuitive experiences.
+          </span>
+        </p>
       </div>
-    </div>
+      {photos.length > 0 && <Snapshots photos={photos} />}
+      <a href="#work" className={styles.computer}>
+        <Image
+          src="/hero/computer.webp"
+          alt=""
+          width={520}
+          height={520}
+          loading="eager"
+          draggable={false}
+        />
+        <span className={styles.annotation}>
+          <Image src="/hero/arrow.webp" width={64} height={64} alt="" />
+          My files
+        </span>
+      </a>
+      <Image
+        className={styles.star}
+        src="/hero/star.webp"
+        alt=""
+        width={76}
+        height={76}
+      />
+    </section>
   )
 }

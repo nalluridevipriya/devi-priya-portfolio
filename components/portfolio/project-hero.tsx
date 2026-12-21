@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils"
-import type { CaseStudy } from "@/lib/content/portfolio"
+import type { PortfolioProject } from "@/lib/content/portfolio"
 
 type ProjectHeroProps = {
-  caseStudy: CaseStudy
+  caseStudy: PortfolioProject
   centered?: boolean
 }
 
@@ -12,7 +12,7 @@ export function ProjectHero({ caseStudy, centered = false }: ProjectHeroProps) {
       <div className={cn("space-y-4", centered && "mx-auto")}>
         <h1
           className={cn(
-            "font-heading text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.1] tracking-[-0.04em] text-balance text-foreground",
+            "font-heading text-[clamp(2rem,1.5rem+1.5vw,2.75rem)] leading-[1.1] tracking-[-0.04em] text-balance text-foreground",
             centered ? "text-center" : "max-w-4xl"
           )}
         >

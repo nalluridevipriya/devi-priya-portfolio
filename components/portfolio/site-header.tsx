@@ -6,7 +6,7 @@ import { SiteLogo } from "@/components/portfolio/site-logo"
 import { SiteNav } from "@/components/portfolio/site-nav"
 import { cn } from "@/lib/utils"
 
-export function SiteHeader() {
+export function SiteHeader({ availability }: { availability: string }) {
   const headerRef = useRef<HTMLElement>(null)
   const lastScrollY = useRef(0)
   const [visible, setVisible] = useState(true)
@@ -63,16 +63,16 @@ export function SiteHeader() {
         )}
       >
         <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-4 sm:py-[1.125rem] lg:py-5">
+          <div className="flex items-center justify-between gap-3 py-4 sm:py-5">
             <SiteLogo />
-            <SiteNav />
+            <SiteNav availability={availability} />
           </div>
         </div>
       </header>
 
       <div
         aria-hidden
-        className="mb-10"
+        className="header-spacer h-[68px] sm:h-[83px]"
         style={{ height: headerHeight > 0 ? `${headerHeight}px` : undefined }}
       />
     </>

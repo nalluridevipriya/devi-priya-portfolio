@@ -1,0 +1,90 @@
+.cover[class] {
+  background: var(--mint);
+}
+
+.record {
+  align-items: center;
+  border-top: var(--rule);
+  margin-block: 42px;
+  padding-top: 42px;
+}
+
+.list {
+  margin-top: 24px;
+}
+
+.stage {
+  --height: clamp(315px, 42vw, 445px);
+  display: grid;
+  place-items: center;
+  height: var(--height);
+  padding: 20px;
+  background: var(--wash);
+  border-radius: 8px;
+}
+
+.record:nth-of-type(odd) .stage {
+  background: var(--mint);
+}
+
+.stage .preview {
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stage .preview > img {
+  width: auto;
+  max-height: calc(var(--height) - 40px);
+}
+
+.preview > img,
+.list > img {
+  border-radius: 5px;
+  box-shadow: 0 6px 20px #2618421a;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(2%, 12px);
+  margin-top: 16px;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: var(--rule);
+  background: white;
+  outline-offset: 3px;
+}
+
+.controls .thumb {
+  width: min(16%, 72px);
+  height: 52px;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 44px;
+  object-fit: contain;
+}
+
+.controls button:hover,
+.controls button[aria-pressed="true"] {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--wash);
+}
+
+.controls button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--primary);
+}

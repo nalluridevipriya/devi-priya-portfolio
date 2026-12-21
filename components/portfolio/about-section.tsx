@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import { RiArrowRightUpLine } from "@remixicon/react"
 
@@ -64,44 +63,7 @@ function AboutParagraph({
   )
 }
 
-function AboutPolaroid({
-  photo,
-  className,
-  tiltClassName,
-  animationClassName,
-}: {
-  photo: AboutSectionContent["photos"][number]
-  className?: string
-  tiltClassName?: string
-  animationClassName?: string
-}) {
-  return (
-    <div className={cn("about-polaroid", animationClassName, className)}>
-      <div className={cn("about-polaroid-frame", tiltClassName)}>
-        <div className="about-polaroid-photo">
-          {photo.src ? (
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 640px) 160px, (max-width: 1024px) 200px, 168px"
-            />
-          ) : (
-            <div
-              className={cn("absolute inset-0 bg-gradient-to-br", photo.gradient)}
-              aria-label={photo.alt}
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export function AboutSection({ content, resumeHref, className }: AboutSectionProps) {
-  const [topLeftPhoto, bottomRightPhoto] = content.photos
-
   return (
     <section
       id="about"
@@ -111,9 +73,9 @@ export function AboutSection({ content, resumeHref, className }: AboutSectionPro
       )}
     >
       <div className="space-y-8 overflow-visible">
-        <p className="text-xs font-bold uppercase tracking-[0.32em] text-primary">
-          + {content.eyebrow}
-        </p>
+        <h2 className="font-heading text-2xl font-medium text-[#211b26] sm:text-[2rem] sm:leading-tight">
+          {content.eyebrow}
+        </h2>
 
         <div className="about-sticky-note-wrap">
           <article className="about-sticky-note bg-[#ede4f2]">
@@ -131,33 +93,12 @@ export function AboutSection({ content, resumeHref, className }: AboutSectionPro
           </article>
         </div>
 
-        <Button asChild size="lg" className="w-fit px-6">
+        <Button asChild size="lg" className="w-fit px-6 font-medium">
           <Link href={resumeHref}>
             Open resume
             <RiArrowRightUpLine className="size-4" />
           </Link>
         </Button>
-      </div>
-
-      <div className="mx-auto w-full max-w-sm overflow-visible sm:max-w-md lg:mx-0 lg:ml-auto lg:max-w-[21rem]">
-        <div className="grid grid-cols-2 grid-rows-2 gap-3 overflow-visible sm:gap-4">
-          {topLeftPhoto ? (
-            <AboutPolaroid
-              photo={topLeftPhoto}
-              className="col-start-1 row-start-1"
-              tiltClassName="-rotate-[5deg]"
-              animationClassName="about-polaroid-float"
-            />
-          ) : null}
-          {bottomRightPhoto ? (
-            <AboutPolaroid
-              photo={bottomRightPhoto}
-              className="col-start-2 row-start-2"
-              tiltClassName="rotate-[4deg]"
-              animationClassName="about-polaroid-float-alt"
-            />
-          ) : null}
-        </div>
       </div>
     </section>
   )

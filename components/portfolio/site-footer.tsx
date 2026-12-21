@@ -9,11 +9,8 @@ const footerLinks = [
     : null,
   {
     label: "Resume",
-    href:
-      profile.resumePdfViewHref ??
-      profile.resumePdfHref ??
-      profile.resumeHref,
-    external: Boolean(profile.resumePdfViewHref ?? profile.resumePdfHref),
+    href: profile.resumeHref,
+    external: false,
   },
 ].filter(Boolean) as { label: string; href: string; external: boolean }[]
 

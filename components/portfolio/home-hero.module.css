@@ -1,0 +1,336 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: 108px 0 118px;
+  text-align: center;
+}
+
+.intro h1 {
+  font:
+    600 4.75rem/1.05 var(--font-display),
+    Georgia,
+    serif;
+}
+
+.greeting {
+  display: block;
+  margin-bottom: 4px;
+  font:
+    600 1.875rem/1.15 var(--font-script),
+    cursive;
+  transform: rotate(-6deg);
+}
+
+.intro h1 em {
+  position: relative;
+  color: #7538ac;
+  font-weight: 500;
+}
+
+.intro em::after {
+  content: "";
+  position: absolute;
+  inset: auto -4% 0.015em 1%;
+  height: 0.1em;
+  border-radius: 55% 65% 0 0;
+  border-top: 5px solid var(--sunshine);
+  transform: rotate(-3deg);
+}
+
+.intro p {
+  margin: 30px auto 28px;
+  max-width: 560px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-wrap: balance;
+  color: #49434d;
+}
+
+.intro strong {
+  font-weight: 750;
+  color: var(--foreground);
+}
+
+@media (min-width: 1200px) {
+  .intro p span {
+    display: block;
+  }
+}
+
+.stack,
+.computer,
+.star {
+  position: absolute;
+  user-select: none;
+}
+
+.stack,
+.computer {
+  cursor: pointer;
+  transition: transform 260ms ease-out;
+}
+
+.stack {
+  top: 25%;
+  left: 4%;
+  width: 16%;
+  aspect-ratio: 0.82;
+  transform: rotate(-7deg);
+}
+
+.stack::before,
+.print {
+  position: absolute;
+  inset: 0;
+  background: white;
+  border: 1px solid #1818181c;
+  box-shadow:
+    0 3px 5px #40362316,
+    2px 12px 22px #3b30251f;
+}
+
+.stack::before {
+  content: "";
+  background: #fffdf6;
+  transform: rotate(7deg) translate(4%, 1%);
+}
+
+.print {
+  padding: 5%;
+  display: grid;
+  grid-template-rows: 1fr 16%;
+  animation: place 350ms ease-out;
+}
+
+@keyframes place {
+  from {
+    transform: translate(12%, -8%) rotate(12deg);
+  }
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+.caption,
+.annotation {
+  font:
+    700 1.375rem/1 var(--font-script),
+    cursive;
+}
+
+.caption {
+  padding-top: 5%;
+  transform: rotate(-2deg);
+}
+
+.stack::after {
+  content: "";
+  position: absolute;
+  width: 51%;
+  height: 12%;
+  top: -6%;
+  left: 23%;
+  background: #ffe185bb;
+  transform: rotate(4deg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 17%,
+    100% 32%,
+    98% 52%,
+    100% 74%,
+    98% 100%,
+    0 100%,
+    2% 74%,
+    0 56%,
+    2% 33%
+  );
+}
+
+.daisy {
+  width: 38%;
+  position: absolute;
+  bottom: -11%;
+  left: -14%;
+  filter: drop-shadow(1px 4px 3px #271b2230);
+  transform: rotate(-6deg);
+  transition: transform 500ms;
+}
+
+.stack:hover,
+.stack:focus-visible {
+  transform: rotate(-3deg) scale(1.04);
+}
+.stack:hover .daisy {
+  transform: rotate(24deg);
+}
+
+.computer {
+  width: 18%;
+  right: 3%;
+  top: 26%;
+  transform: rotate(6deg);
+  filter: drop-shadow(1px 6px 4px #30253922);
+}
+
+.computer > img {
+  filter: hue-rotate(36deg) saturate(0.75);
+}
+
+.computer:hover,
+.computer:focus-visible {
+  transform: rotate(2deg) scale(1.04);
+}
+.computer:active,
+.stack:active {
+  scale: 0.96;
+}
+
+.annotation {
+  display: flex;
+  align-items: end;
+  position: absolute;
+  transform: rotate(-14deg);
+  top: 102%;
+  right: 5%;
+  gap: 4px;
+  width: max-content;
+}
+
+.annotation img {
+  width: 53px;
+}
+
+.star {
+  width: 5%;
+  top: 13%;
+  right: 27%;
+  rotate: 18deg;
+  filter: drop-shadow(1px 4px 3px #37281820);
+  transition: transform 500ms;
+}
+
+.star:hover {
+  transform: rotate(144deg);
+}
+
+@media (max-width: 1199px) {
+  .intro h1 {
+    font-size: 4.25rem;
+  }
+  .intro p {
+    max-width: 470px;
+    font-size: 1.0625rem;
+  }
+  .caption,
+  .annotation {
+    font-size: 1.3125rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .hero {
+    padding: 90px 0 110px;
+  }
+  .intro h1 {
+    font-size: 3.75rem;
+  }
+  .greeting {
+    font-size: 1.75rem;
+  }
+  .intro p {
+    max-width: 380px;
+    font-size: 1rem;
+    margin: 24px auto;
+  }
+  .caption,
+  .annotation {
+    font-size: 1.0625rem;
+  }
+  .annotation img {
+    width: 38px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 202px 0 74px;
+  }
+  .intro h1 {
+    font-size: 3.25rem;
+  }
+  .intro p {
+    max-width: 360px;
+  }
+  .stack {
+    width: 105px;
+    top: 6%;
+    left: 12%;
+  }
+  .caption {
+    font-size: 0.9375rem;
+  }
+  .computer {
+    width: 119px;
+    top: 7%;
+    right: 10%;
+  }
+  .annotation {
+    font-size: 1.0625rem;
+    top: 96%;
+  }
+  .annotation img {
+    width: 29px;
+  }
+  .star {
+    width: 45px;
+    top: 12%;
+    right: calc(50% - 20px);
+  }
+  .intro em::after {
+    border-width: 3px;
+  }
+}
+
+@media (max-width: 479px) {
+  .intro h1 {
+    font-size: 2.875rem;
+  }
+  .stack {
+    left: 6%;
+  }
+  .computer {
+    right: 3%;
+  }
+}
+
+@media (max-width: 365px) {
+  .intro h1 {
+    font-size: 2.5rem;
+  }
+  .star {
+    width: 33px;
+  }
+  .computer {
+    width: 98px;
+  }
+  .stack {
+    width: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,63 +1,159 @@
+import Image from "next/image"
+import { PrototypeImage } from "./prototype-image"
 import Link from "next/link"
-import { RiArrowRightUpLine } from "@remixicon/react"
+import {
+  RiArrowRightUpLine,
+  RiAtomLine,
+  RiDashboardLine,
+  RiFlaskLine,
+  RiHeartPulseLine,
+  RiMusic2Line,
+  RiTicketLine,
+} from "@remixicon/react"
 
-import { cn } from "@/lib/utils"
-import type { CaseStudy } from "@/lib/content/portfolio"
+import type { PortfolioProject } from "@/lib/content/portfolio"
+import { FestivalArtwork } from "./festival-artwork"
+import { ProjectExplorer, ProjectMockup } from "./project-explorer"
+import { WorkView } from "./work-view"
+import styles from "./work-showcase.module.css"
 
-type WorkShowcaseGridProps = {
-  caseStudies: CaseStudy[]
+const folderIcons = {
+  health: RiHeartPulseLine,
+  admin: RiDashboardLine,
+  museum: RiAtomLine,
+  festival: RiMusic2Line,
+  attendee: RiTicketLine,
+  labrary: RiFlaskLine,
 }
 
-export function WorkShowcaseGrid({ caseStudies }: WorkShowcaseGridProps) {
+type WorkShowcaseGridProps = {
+  caseStudies: PortfolioProject[]
+  heading?: string
+  explorerOnly?: boolean
+}
+
+function ProjectArtwork({
+  project,
+  folder,
+}: {
+  project: PortfolioProject
+  folder: boolean
+}) {
+  const { slug } = project
+  const mobileScreens =
+    slug === "labrary"
+      ? ["inventory", "home", "volunteer"].map((name) => `/work/labrary/${name}.webp`)
+      : slug === "healthcare-management-app"
+        ? ["prescription-list", "home-start", "lab-report"].map(
+            (name) => `/work/healthcare-management-app/app-screens/${name}.png`
+          )
+        : null
+  const admin = slug === "admin-dashboard-and-ad-management"
+  const theme = "experience" in project
+    ? project.experience === "attendee"
+      ? "attendee"
+      : "festival"
+    : mobileScreens
+      ? slug === "labrary" ? "labrary" : "health"
+      : admin
+        ? "admin"
+        : "museum"
+  const FolderIcon = folderIcons[theme]
+
   return (
-    <div className="grid gap-14 sm:gap-16 md:grid-cols-2 md:gap-x-10 md:gap-y-20 lg:gap-x-14">
-      {caseStudies.map((caseStudy, index) => (
+    <div
+      className={`${styles.artwork} ${styles[theme]} ${folder ? styles.folder : ""}`}
+      aria-hidden="true"
+    >
+      {folder && <span className={styles.sheets} />}
+      <div className={styles.preview}>
+        {"experience" in project ? (
+          <FestivalArtwork project={project} />
+        ) : mobileScreens ? (
+          mobileScreens.map((screen) => (
+            <div className={styles.phone} key={screen}>
+              <PrototypeImage
+                src={screen}
+                fill
+                alt=""
+                sizes="(max-width: 700px) 28vw, 190px"
+                className="object-cover object-top"
+              />
+            </div>
+          ))
+        ) : (
+          <div className={styles.desktop}>
+            <Image
+              src={
+                admin
+                  ? "/work/litteen-social/screen-dashboard.png"
+                  : "/work/arizona-science-center/homepage-after.png"
+              }
+              alt=""
+              fill
+              className="object-cover object-top"
+              sizes="(max-width: 700px) 88vw, 530px"
+            />
+          </div>
+        )}
+      </div>
+      {folder && (
+        <div className={styles.cover}>
+          <FolderIcon aria-hidden="true" />
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function WorkShowcaseGrid({
+  caseStudies,
+  heading,
+  explorerOnly = false,
+}: WorkShowcaseGridProps) {
+  const explorer = heading && (
+    <ProjectExplorer
+      projects={caseStudies.map(({ slug, title, tagline }) => ({
+        slug,
+        title,
+        tagline,
+      }))}
+    />
+  )
+
+  if (explorerOnly && heading) {
+    return (
+      <div className={styles.explorer}>
+        <div className={styles.toolbar}>
+          <h2 className={styles.heading}>{heading}</h2>
+        </div>
+        {explorer}
+      </div>
+    )
+  }
+
+  return (
+    <WorkView heading={heading} explorer={explorer}>
+      {caseStudies.map((project) => (
         <Link
-          key={caseStudy.slug}
-          href={`/work/${caseStudy.slug}`}
-          className="group flex min-h-[14rem] flex-col justify-between gap-10 rounded-2xl transition-opacity duration-300 outline-none hover:opacity-95 focus-visible:ring-2 focus-visible:ring-ring/50 sm:min-h-[15rem]"
+          key={project.slug}
+          href={`/work/${project.slug}`}
+          className={styles.project}
         >
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-medium tracking-[0.24em] text-muted-foreground uppercase">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="rounded-full border border-border/60 bg-background/50 px-2.5 py-1 text-[0.625rem] font-medium tracking-[0.04em] text-muted-foreground uppercase backdrop-blur-sm">
-                {caseStudy.projectType}
-              </span>
+          {heading ? (
+            <ProjectArtwork project={project} folder />
+          ) : (
+            <div className={styles.artwork}>
+              <ProjectMockup slug={project.slug} />
             </div>
-
-            <div
-              className={cn(
-                "flex flex-col gap-4",
-                index % 2 === 1 && "md:items-end md:text-right"
-              )}
-            >
-              <h2
-                className={cn(
-                  "w-fit max-w-full rounded-2xl bg-primary/15 px-4 py-3 font-heading text-[1.875rem] leading-[1.04] tracking-[-0.03em] text-pretty text-foreground transition-transform duration-500 group-hover:scale-[1.02] sm:px-5 sm:py-4 sm:text-[1.875rem] lg:leading-[1.06]"
-                )}
-              >
-                {caseStudy.title}
-              </h2>
-
-              <p className="max-w-md text-sm leading-6 text-primary sm:text-base sm:leading-7">
-                {caseStudy.tagline}
-              </p>
-            </div>
+          )}
+          <div>
+            <h3 className={styles.title}>{project.title}</h3>
+            <p className={styles.description}>{project.tagline}</p>
           </div>
-
-          <div className="flex items-center justify-between gap-3 border-t border-border/50 pt-4">
-            <p className="text-xs font-medium text-foreground">
-              UX designer and researcher
-            </p>
-            <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary transition-transform duration-300 group-hover:translate-x-0.5">
-              Case Study
-              <RiArrowRightUpLine className="size-4" aria-hidden="true" />
-            </span>
-          </div>
+          <RiArrowRightUpLine className={styles.arrow} aria-hidden="true" />
         </Link>
       ))}
-    </div>
+    </WorkView>
   )
 }

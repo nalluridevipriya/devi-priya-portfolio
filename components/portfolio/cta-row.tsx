@@ -12,7 +12,7 @@ type CtaRowProps = {
   title: string
   description: string
   primaryAction: CtaAction
-  secondaryAction: CtaAction
+  secondaryAction?: CtaAction
   tertiaryAction?: CtaAction
 }
 
@@ -64,13 +64,13 @@ export function CtaRow({
   const primaryIsExternal = isExternalHref(primaryAction.href)
 
   return (
-    <div className="rounded-[2.2rem] border border-border/80 bg-card/95 p-7 shadow-[0_24px_70px_-40px_rgba(74,56,40,0.25)] sm:p-10">
-      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div className="py-6 sm:py-10">
+      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="space-y-4">
           <p className="text-xs tracking-[0.32em] text-primary uppercase">
             Contact
           </p>
-          <h2 className="max-w-3xl font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground sm:text-[42px]">
+          <h2 className="max-w-3xl font-heading text-2xl leading-tight font-medium text-foreground sm:text-[2rem]">
             {title}
           </h2>
           <p className="max-w-2xl text-base leading-8 text-muted-foreground">
@@ -83,7 +83,7 @@ export function CtaRow({
               href={primaryAction.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 text-sm font-medium text-primary-foreground shadow-[0_16px_45px_-25px_rgba(89,62,95,0.55)] transition-[background-color,border-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-primary/92 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 text-sm font-bold text-primary-foreground shadow-[0_16px_45px_-25px_rgba(89,62,95,0.55)] transition-[background-color,border-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-primary/92 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
             >
               {primaryAction.label}
               <RiArrowRightUpLine className="size-4" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function CtaRow({
               href={primaryAction.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 text-sm font-medium text-primary-foreground shadow-[0_16px_45px_-25px_rgba(89,62,95,0.55)] transition-[background-color,border-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-primary/92 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 text-sm font-bold text-primary-foreground shadow-[0_16px_45px_-25px_rgba(89,62,95,0.55)] transition-[background-color,border-color,color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-primary/92 focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
             >
               {primaryAction.label}
               <RiArrowRightUpLine className="size-4" aria-hidden="true" />
@@ -113,12 +113,14 @@ export function CtaRow({
               </Link>
             </Button>
           )}
-          <CtaActionButton
-            action={secondaryAction}
-            variant={
-              secondaryAction.href.startsWith("mailto:") ? "default" : "outline"
-            }
-          />
+          {secondaryAction ? (
+            <CtaActionButton
+              action={secondaryAction}
+              variant={
+                secondaryAction.href.startsWith("mailto:") ? "default" : "outline"
+              }
+            />
+          ) : null}
           {tertiaryAction ? (
             <CtaActionButton action={tertiaryAction} variant="default" />
           ) : null}

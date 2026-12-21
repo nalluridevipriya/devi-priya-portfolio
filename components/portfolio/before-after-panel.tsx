@@ -11,6 +11,7 @@ type BeforeAfterPanelProps = ProcessBeforeAfter & {
 }
 
 export function BeforeAfterPanel({
+  redesignFirst = false,
   beforeImage,
   beforeImages,
   afterImage,
@@ -31,6 +32,33 @@ export function BeforeAfterPanel({
   websiteHref,
   websiteLabel = "Arizona Science Center Website",
 }: BeforeAfterPanelProps) {
+  const existing = (
+    <WebsiteShowcaseFrame
+      title={beforeLabel}
+      image={beforeImage}
+      images={beforeImages}
+      imageAlt={beforeAlt}
+      imageWidth={beforeImageWidth}
+      imageHeight={beforeImageHeight}
+      placeholderGradient="from-muted/40 via-[#f7f4f8] to-secondary/10"
+      openHref={websiteHref}
+      openLabel={websiteLabel}
+    />
+  )
+  const redesign = (
+    <WebsiteShowcaseFrame
+      title={afterLabel}
+      image={afterImage}
+      images={afterImages}
+      imageAlt={afterAlt}
+      imageWidth={afterImageWidth}
+      imageHeight={afterImageHeight}
+      placeholderGradient="from-primary/20 via-[#f7f4f8] to-secondary/15"
+      openHref={figmaHref}
+      openLabel={figmaLabel}
+    />
+  )
+
   return (
     <div
       className={cn(
@@ -39,32 +67,12 @@ export function BeforeAfterPanel({
       )}
     >
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        <WebsiteShowcaseFrame
-          title={beforeLabel}
-          image={beforeImage}
-          images={beforeImages}
-          imageAlt={beforeAlt}
-          imageWidth={beforeImageWidth}
-          imageHeight={beforeImageHeight}
-          placeholderGradient="from-muted/40 via-[#f7f4f8] to-secondary/10"
-          openHref={websiteHref}
-          openLabel={websiteLabel}
-        />
-        <WebsiteShowcaseFrame
-          title={afterLabel}
-          image={afterImage}
-          images={afterImages}
-          imageAlt={afterAlt}
-          imageWidth={afterImageWidth}
-          imageHeight={afterImageHeight}
-          placeholderGradient="from-primary/20 via-[#f7f4f8] to-secondary/15"
-          openHref={figmaHref}
-          openLabel={figmaLabel}
-        />
+        {redesignFirst ? redesign : existing}
+        {redesignFirst ? existing : redesign}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[1.25rem] border border-border/80 bg-background/80 p-4">
+        <div>
           <p className="text-xs tracking-[0.24em] text-primary uppercase">
             What changed
           </p>
@@ -72,11 +80,11 @@ export function BeforeAfterPanel({
             {whatChanged}
           </p>
         </div>
-        <div className="rounded-[1.25rem] border border-border/80 bg-background/80 p-4">
+        <div>
           <p className="text-xs tracking-[0.24em] text-primary uppercase">
             Why it changed
           </p>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground">
+          <p className="mt-3 text-sm leading-7 text-foreground">
             {whyChanged}
           </p>
         </div>

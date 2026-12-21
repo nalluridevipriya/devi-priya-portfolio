@@ -1,5 +1,4 @@
 import {
-  RiFilePdfLine,
   RiMailLine,
   RiMapPin2Line,
   RiPhoneLine,
@@ -10,24 +9,27 @@ import { EditorialCard } from "@/components/portfolio/editorial-card"
 import { ResumeSummarySection } from "@/components/portfolio/resume-summary-section"
 import { SectionHeading } from "@/components/portfolio/section-heading"
 import { SiteShell } from "@/components/portfolio/site-shell"
-import { Button } from "@/components/ui/button"
 import { profile } from "@/lib/content/portfolio"
 
 const contactChipClass =
-  "inline-flex max-w-full min-w-0 items-center gap-2 rounded-full border border-border/80 bg-background/80 px-4 py-2 transition-colors hover:border-primary/40 hover:text-primary"
+  "inline-flex max-w-full min-w-0 items-center gap-2 rounded-full border border-border/80 bg-background/80 px-4 py-2 font-bold transition-colors hover:border-primary/40 hover:text-primary"
 
 export default function ResumePage() {
   return (
     <SiteShell>
-      <section className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+      <section className="grid gap-10 lg:grid-cols-[1fr_23rem] lg:items-center">
         <SectionHeading
           eyebrow="Resume"
           title={profile.title}
           description={profile.resumeSummary}
+          descriptionClassName="font-medium whitespace-pre-line"
           headingLevel="h1"
         />
 
-        <EditorialCard className="min-h-40 space-y-6">
+        <EditorialCard
+          className="w-full max-w-sm min-w-0 px-5 py-4 sm:px-8 sm:py-6 lg:max-w-none"
+          contentClassName="grid gap-4"
+        >
           <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
             {profile.location ? (
               <span className={contactChipClass}>
@@ -44,24 +46,11 @@ export default function ResumePage() {
                 <span className="min-w-0">{profile.phone}</span>
               </a>
             ) : null}
-            <a href={`mailto:${profile.email}`} className={contactChipClass}>
+            <a href={`mailto:${profile.email}`} className={`${contactChipClass} w-full`}>
               <RiMailLine className="size-4 shrink-0" />
               <span className="min-w-0 break-all">{profile.email}</span>
             </a>
           </div>
-
-          {profile.resumePdfViewHref ?? profile.resumePdfHref ? (
-            <Button asChild size="lg" className="my-[15px] h-10 w-full sm:w-40">
-              <a
-                href={profile.resumePdfViewHref ?? profile.resumePdfHref}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open Resume PDF
-                <RiFilePdfLine className="size-4" aria-hidden="true" />
-              </a>
-            </Button>
-          ) : null}
         </EditorialCard>
       </section>
 
@@ -70,19 +59,12 @@ export default function ResumePage() {
       <section id="contact">
         <CtaRow
           title="Let's connect"
-          description="Reach out about internships, UX roles, or collaboration. You can also open the PDF resume for sharing or printing."
+          description="Reach out about internships, UX roles, or collaboration."
           primaryAction={{
-            href:
-              profile.resumePdfViewHref ??
-              profile.resumePdfHref ??
-              `mailto:${profile.email}`,
-            label: "Open Resume PDF",
-          }}
-          secondaryAction={{
             href: `mailto:${profile.email}`,
             label: "Email Devi",
           }}
-          tertiaryAction={
+          secondaryAction={
             profile.linkedinHref
               ? {
                   href: profile.linkedinHref,

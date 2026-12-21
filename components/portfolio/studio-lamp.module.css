@@ -1,0 +1,83 @@
+.studio {
+  width: min(100%, 360px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.lamp {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  outline-offset: 5px;
+}
+
+.lamp img {
+  width: 100%;
+  filter: drop-shadow(1px 5px 4px #30253915);
+}
+
+/* Anchor the light to the bulb on the upper right of the drawing. */
+.lamp::before,
+.lamp::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lamp::before {
+  inset: 0;
+  background: #ffdc5b99;
+  clip-path: polygon(62% 14%, 76% 19%, 78% 57%, 29% 44%);
+  mask-image: radial-gradient(
+    ellipse 34% 38% at 69% 16%,
+    black 8%,
+    transparent
+  );
+}
+
+.lamp::after {
+  left: 67.9%;
+  top: 14.7%;
+  width: 4.1%;
+  height: 2.5%;
+  border-radius: 10% 10% 50% 50% / 10% 10% 85% 85%;
+  rotate: 20deg;
+  background: #fffef2;
+  box-shadow:
+    0 0 5px 3px #fff9ad,
+    0 0 16px 9px #ffcf36cc,
+    0 0 32px 15px #ffb80066;
+}
+
+.lamp[data-lit="true"]::before,
+.lamp[data-lit="true"]::after {
+  opacity: 1;
+}
+
+.studio figcaption {
+  margin-top: 10px;
+  color: var(--primary);
+  font:
+    600 27px/1.15 var(--font-script),
+    cursive;
+  rotate: -2deg;
+}
+
+@media (width < 1024px) {
+  .studio {
+    max-width: 270px;
+  }
+  .studio figcaption {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lamp::before,
+  .lamp::after {
+    transition: opacity 180ms ease-out;
+  }
+}

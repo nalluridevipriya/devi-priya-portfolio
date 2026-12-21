@@ -1,4 +1,5 @@
 export type ProcessBeforeAfter = {
+  redesignFirst?: boolean
   beforeImage?: string
   beforeImages?: WebsiteShowcaseImage[]
   afterImage?: string
@@ -194,8 +195,6 @@ export type SiteProfile = {
   phone?: string
   location?: string
   resumeHref: string
-  resumePdfHref?: string
-  resumePdfViewHref?: string
   linkedinHref?: string
 }
 
@@ -298,7 +297,7 @@ export const profile: SiteProfile = {
   name: "Devi Priya Nalluri",
   title: "UX Designer",
   heroHeadline:
-    "UX designer seeking internship and entry-level roles focused on research, information architecture, and usable product flows.",
+    "UX designer turning research into clear healthcare experiences, operational workflows, and interactive Figma prototypes.",
   heroOpenToLabel: "Open to work",
   heroPills: ["UX Designer", "Product Design", "UX Research", "Spatial Design"],
   about:
@@ -308,14 +307,12 @@ export const profile: SiteProfile = {
   editorialNote:
     "This portfolio presents current UX case studies with clear context, research methods, design decisions, and honest project scope.",
   resumeSummary:
-    "UX designer with 2+ years of design experience across digital and spatial projects. I use research, journey mapping, wireflows, prototyping, and usability evaluation to turn unclear workflows into structured product experiences.",
+    "UX designer with an MS in User Experience, 2+ years of professional spatial design experience and UX projects spanning healthcare, operational dashboards, and websites.\nI translate research into high-fidelity Figma designs, interactive prototypes, and reusable UI components.",
   availability: "Open to internships and UX roles",
   email: "nalluridevipriya@gmail.com",
   phone: "(469) 332-8900",
-  location: "Tempe, AZ",
+  location: "Dallas, TX",
   resumeHref: "/resume",
-  resumePdfHref: "/api/resume-pdf",
-  resumePdfViewHref: "/resume/pdf",
   linkedinHref: "https://www.linkedin.com/in/devi-priya-nalluri/",
 }
 
@@ -471,7 +468,7 @@ export const workingProcess: ProcessStep[] = [
 
 const caseStudiesContent: CaseStudy[] = [
   {
-    slug: "campus-connect-onboarding",
+    slug: "healthcare-management-app",
     title: "Healthcare Management App",
     tagline:
       "Designing a mobile health record flow for caregivers and patients who manage scattered medical information.",
@@ -480,7 +477,7 @@ const caseStudiesContent: CaseStudy[] = [
     projectType: "Design",
     role: "UX research and product design",
     duration: "Academic concept project",
-    team: "Team project with peer critique",
+    team: "Solo",
     context:
       "This project explored how caregivers and patients manage medical information across paper files, messaging apps, notes, and photo galleries, then translated those patterns into a centralized mobile experience.",
     problem:
@@ -497,9 +494,9 @@ const caseStudiesContent: CaseStudy[] = [
           "Outcome: Prioritized a single place to upload, label, retrieve, and share medical information.",
       },
       {
-        title: "Mapped caregiver and patient journeys",
+        title: "Compared caregiver and clinic needs",
         description:
-          "Created caregiver and medical assistant personas to understand coordination needs, time pressure, and access patterns.",
+          "The caregiver and medical assistant personas showed how the same medication record serves two tasks. At home, a parent tracks doses. At check-in, clinic staff need an accurate list without delaying the visit.",
         artifact:
           "Outcome: Shaped flows around family profiles, time-sensitive access, and repeat medication tasks.",
       },
@@ -515,14 +512,14 @@ const caseStudiesContent: CaseStudy[] = [
         description:
           "Paper prototypes and low-fidelity wireframes tested uploading records, viewing prescriptions, tracking medication, and managing appointments.",
         artifact:
-          "Outcome: Validated navigation, hierarchy, and task sequence before high-fidelity design.",
+          "Design output: Early navigation, hierarchy, and task sequences for high-fidelity exploration.",
       },
       {
         title: "Refined the experience through usability testing",
         description:
-          "Heuristic evaluation and cognitive walkthroughs surfaced issues in navigation labels, hierarchy, spacing, and discoverability.",
+          "During early testing, a participant wanted clearer labels for when to take each dose. In a later walkthrough, the participant found today’s medicines easily but struggled to find appointment notes.",
         artifact:
-          "Outcome: Guided updates to dashboard structure, record cards, feedback states, and navigation consistency.",
+          "Next step: Test a direct link to notes from the appointment details screen.",
       },
     ],
     keyDecisionsTitle: "Design Decisions That Shaped the Healthcare Flow",
@@ -534,28 +531,28 @@ const caseStudiesContent: CaseStudy[] = [
         description:
           "Medical documents, prescriptions, medications, appointments, and emergency information were grouped in one mobile system.",
         impact:
-          "Supported faster retrieval during appointments, routine medication checks, and urgent care moments.",
+          "Intended to support quicker record retrieval; task timing remains to be tested.",
       },
       {
         title: "Prioritized recognition over recall",
         description:
           "Dashboard layouts used category icons, cards, timeline views, and visual grouping to support scanning.",
         impact:
-          "Helped users locate records through visible categories and recent activity.",
+          "Intended to help users recognize record categories and recent activity.",
       },
       {
         title: "Designed for both caregivers and individual users",
         description:
-          "The experience supported caregivers managing multiple family members and individuals managing their own care.",
+          "Each profile has separate actions for sharing records with a caregiver and managing account settings.",
         impact:
-          "Created a flexible structure for family profiles, medication reminders, and appointment context.",
+          "People can review privacy and sharing permissions from their account settings.",
       },
       {
         title: "Used privacy-aware interaction patterns",
         description:
           "Reminder systems, medication notifications, and record views used discreet language and compact previews.",
         impact:
-          "Made sensitive health tasks feel calmer in shared and public settings.",
+          "Intended to limit sensitive information visible in notification previews.",
       },
       {
         title: "Created a consistent mobile-first design system",
@@ -565,34 +562,34 @@ const caseStudiesContent: CaseStudy[] = [
           "Kept repeated tasks predictable across records, reminders, appointments, and emergency support.",
       },
     ],
-    outcomesTitle: "What the Project Improved",
+    outcomesTitle: "Intended Benefits of the Healthcare Concept",
     outcomesDescription:
-      "The project shows how a centralized mobile structure can make healthcare information easier to scan, retrieve, and act on during routine and urgent care.",
+      "The prototype brings care information into one mobile flow. The benefits below are design goals; task performance, user confidence, and clinical outcomes have not been measured in a deployed product.",
     outcomes: [
       {
-        title: "Improved access to medical information",
+        title: "Centralized access to medical information",
         description:
-          "Users could upload, organize, retrieve, and manage prescriptions, reports, medicines, and appointment histories from one place.",
+          "The prototype groups prescriptions, reports, medicines, and appointment histories in one place to support record retrieval.",
       },
       {
-        title: "Reduced cognitive load during healthcare tasks",
+        title: "Support for recognition during healthcare tasks",
         description:
-          "Categorized records, medication reminders, timeline tracking, and structured dashboards reduced the amount users had to remember.",
+          "Categories, reminders, and timeline views are intended to reduce what users need to remember; this requires validation with realistic care tasks.",
       },
       {
         title: "Created clearer medication management workflows",
         description:
-          "Medication schedules, dosage details, reminders, and tracking cards made daily medication tasks easier to review.",
+          "Medication schedules, dosage details, reminders, and tracking cards provide a consistent structure for reviewing daily medication tasks.",
       },
       {
-        title: "Improved user confidence through organized systems",
+        title: "User confidence as a validation goal",
         description:
-          "Testing indicated that timeline-based records and medicine cards were easy for participants to understand quickly.",
+          "A follow-up study would evaluate whether caregivers and patients can understand timeline records and medicine cards, complete retrieval tasks, and explain access permissions.",
       },
       {
-        title: "Supported both routine and emergency healthcare needs",
+        title: "Made the SOS entry point visible",
         description:
-          "Emergency SOS, location sharing, and quick document retrieval extended the flow to time-sensitive healthcare needs.",
+          "The home screen includes an SOS button. The full emergency and location-sharing flow remained at the wireframe stage.",
       },
     ],
     reflectionTitle: "What I Would Improve Next",
@@ -600,7 +597,7 @@ const caseStudiesContent: CaseStudy[] = [
       "Next, I would test the prototype with caregivers, patients, and healthcare professionals to evaluate retrieval speed, accessibility, trust, and shared-account workflows in realistic care scenarios.",
     reflectionNextSteps: [
       "Testing the system across larger and more diverse healthcare user groups",
-      "Improving accessibility compliance and readability standards",
+      "Checking text contrast, touch targets, form labels, error guidance, and focus order; documenting findings before making compliance claims",
       "Refining privacy controls for shared and public environments",
       "Expanding interoperability with hospitals and healthcare providers",
       "Measuring long-term effects on cognitive load and healthcare task efficiency",
@@ -608,6 +605,14 @@ const caseStudiesContent: CaseStudy[] = [
     status: "Supporting UX concept",
     coverStyle: "from-[#f0d7c1] via-[#f8efe3] to-[#e2e0cf]",
     overviewHighlights: [
+      {
+        label: "My role",
+        value: "Solo UX designer and researcher for an academic healthcare app concept with peer critique.",
+      },
+      {
+        label: "Design deliverables",
+        value: "Interviews, personas, journey maps, interaction alternatives, paper prototypes, and high-fidelity Figma screens with reusable cards.",
+      },
       {
         label: "Audience",
         value:
@@ -634,7 +639,7 @@ const caseStudiesContent: CaseStudy[] = [
       "A mobile healthcare management flow showing home, lab report, and lab test screens.",
     screenDesigns: [
       {
-        src: "/work/campus-connect-onboarding/healthcare-prototype-flow-sr.png",
+        src: "/work/healthcare-management-app/healthcare-prototype-flow-sr.png",
         alt: "Healthcare app prototype flow showing home, lab report, and all lab tests screens in iPhone mockups",
         label: "Healthcare app prototype flow",
         width: 3294,
@@ -645,10 +650,10 @@ const caseStudiesContent: CaseStudy[] = [
       "https://www.figma.com/proto/o5URHoVTYsKHOPB1YODcdm/Healthcare-Management-App?node-id=1-767&p=f&viewport=288%2C283%2C0.08&t=oInVpXctVFv93Sw6-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A767&page-id=0%3A1",
     screenDesignsFigmaLabel: "Open Figma Prototype",
     reportPdfHref:
-      "/work/campus-connect-onboarding/healthcare-management-app-report.pdf",
+      "/work/healthcare-management-app/healthcare-management-app-report.pdf",
   },
   {
-    slug: "neighborly-pantry-flow",
+    slug: "arizona-science-center",
     title: "Arizona Science Center Website Redesign",
     tagline:
       "Improving navigation, exhibit discovery, and ticket booking through usability testing with 9 participants.",
@@ -755,7 +760,7 @@ const caseStudiesContent: CaseStudy[] = [
       {
         title: "Simplified the ticket purchasing process",
         description:
-          "The ticket flow became a structured sequence with clearer ticket types, visible inclusions, fewer ambiguous steps, and support copy.",
+          "Visitors select tickets by type and quantity. Before paying, they can check the ticket counts, showtimes, total and refund policy in one place.",
         impact:
           "Helped visitors understand what they were buying before payment.",
       },
@@ -806,7 +811,10 @@ const caseStudiesContent: CaseStudy[] = [
           "https://www.figma.com/design/zctEWyruHMVh4V6awsAv9H/Arizona-Science-Center-Website-Redesign?node-id=0-1",
         figmaLabel: "Open Figma Prototype",
         beforeAfter: {
+          redesignFirst: true,
           beforeImage: "/work/arizona-science-center/buy-tickets-existing.png",
+          beforeImageWidth: 3024,
+          beforeImageHeight: 6850,
           beforeAlt: "Original Arizona Science Center Buy Tickets page",
           afterImage:
             "/work/arizona-science-center/ticket-flow-after-display.png",
@@ -849,8 +857,13 @@ const caseStudiesContent: CaseStudy[] = [
           "https://www.figma.com/design/zctEWyruHMVh4V6awsAv9H/Arizona-Science-Center-Website-Redesign?node-id=0-1",
         figmaLabel: "Open Figma Prototype",
         beforeAfter: {
+          redesignFirst: true,
           beforeImage: "/work/arizona-science-center/homepage-existing.png",
+          beforeImageWidth: 2822,
+          beforeImageHeight: 8192,
           afterImage: "/work/arizona-science-center/homepage-after.png",
+          afterImageWidth: 1113,
+          afterImageHeight: 2400,
           beforeAlt: "Original Arizona Science Center homepage",
           afterAlt: "Redesigned homepage with clearer navigation",
           beforeLabel: "Existing design",
@@ -869,6 +882,7 @@ const caseStudiesContent: CaseStudy[] = [
           "https://www.figma.com/design/zctEWyruHMVh4V6awsAv9H/Arizona-Science-Center-Website-Redesign?node-id=0-1",
         figmaLabel: "Open Figma Prototype",
         beforeAfter: {
+          redesignFirst: true,
           beforeImage:
             "/work/arizona-science-center/all-exhibitions-existing.png",
           beforeImages: [
@@ -934,11 +948,19 @@ const caseStudiesContent: CaseStudy[] = [
       "Measuring task completion improvements after redesign",
       "Testing navigation discoverability across different user groups",
       "Refining mobile interactions for quicker access to visitor information",
-      "Iterating further on accessibility, guidance, and system feedback patterns",
+      "Checking contrast, keyboard focus, form labels, and checkout error guidance across mobile and desktop",
     ],
     status: "Featured UX case study",
     coverStyle: "from-[#d6dcc4] via-[#f4efe2] to-[#ead2be]",
     overviewHighlights: [
+      {
+        label: "My role",
+        value: "Solo UX designer and researcher for a website redesign study.",
+      },
+      {
+        label: "Design deliverables",
+        value: "Moderated usability testing with 9 participants, card sorting, revised navigation, and a guided Figma ticketing prototype.",
+      },
       {
         label: "Audience",
         value:
@@ -962,7 +984,7 @@ const caseStudiesContent: CaseStudy[] = [
     ],
   },
   {
-    slug: "focus-flow-habit-loop",
+    slug: "admin-dashboard-and-ad-management",
     title: "Admin Dashboard & Ad Management Portal",
     tagline:
       "Structuring moderation and campaign workflows for a teen-focused social platform.",
@@ -1014,7 +1036,7 @@ const caseStudiesContent: CaseStudy[] = [
         description:
           "Added clearer review context, campaign states, status labels, and guidance near decision points.",
         artifact:
-          "Outcome: Helped moderators and ad managers understand what changed, what needed review, and what action came next.",
+          "Design output: Review context, state labels, and guidance at decision points.",
       },
     ],
     keyDecisionsTitle: "Design Decisions for Operational Clarity",
@@ -1026,25 +1048,25 @@ const caseStudiesContent: CaseStudy[] = [
         description:
           "Critical alerts, flagged content, and AI-supported review indicators were surfaced earlier in dashboard layouts.",
         impact:
-          "Helped moderators identify urgent cases and review supporting context faster.",
+          "Intended to surface urgent cases and supporting context; review speed has not been measured.",
       },
       {
         title: "Reduced cognitive load across dashboards",
         description:
           "Operational tasks were separated into clearer groups for queues, analytics, reports, campaigns, and approvals.",
-        impact: "Improved scanability during high-volume dashboard review.",
+        impact: "Intended to improve scanability during high-volume dashboard review.",
       },
       {
         title: "Improved campaign workflow transparency",
         description:
           "Campaign approvals, targeting configurations, scheduling, and performance tracking became visible throughout the flow.",
-        impact: "Helped ad managers understand campaign state and next action.",
+        impact: "Intended to clarify campaign state and the next available action.",
       },
       {
         title: "Created consistent system patterns",
         description:
-          "Reusable layouts, navigation structures, analytics modules, and moderation components were introduced across screens.",
-        impact: "Supported consistency across related operational workflows.",
+          "Both dashboards place a row of filters above the list. Moderators can focus on critical posts, while ad managers can check which campaigns are pending.",
+        impact: "The filled button shows which filter is active in either dashboard.",
       },
       {
         title: "Balanced safety with platform operations",
@@ -1082,17 +1104,17 @@ const caseStudiesContent: CaseStudy[] = [
         height: 5338,
       },
     ],
-    outcomesTitle: "What the Redesign Improved",
+    outcomesTitle: "Intended Benefits of the Dashboard Concept",
     outcomesDescription:
-      "The redesign shows how internal dashboard structure can support faster review, clearer status visibility, and more predictable campaign management.",
+      "The academic prototype organizes moderation and campaign tasks around visible queues, context, and status. Faster review and easier campaign management remain design goals pending testing with operational users.",
     outcomes: [
       {
         title: "Improved moderation visibility",
         description:
-          "Moderators could access flagged content, alerts, reports, and user activity from a centralized review surface.",
+          "The prototype places flagged content, alerts, reports, and user activity on a centralized review surface.",
       },
       {
-        title: "Reduced friction during campaign management",
+        title: "Structured campaign management",
         description:
           "The advertising workflow clarified campaign setup, targeting, scheduling, approval state, and performance review.",
       },
@@ -1104,7 +1126,7 @@ const caseStudiesContent: CaseStudy[] = [
       {
         title: "Improved transparency through clearer system feedback",
         description:
-          "Moderation states, campaign approvals, analytics, and status indicators made workflows easier to track.",
+          "Moderation states, campaign approvals, analytics, and status indicators are intended to help users track workflow progress; usability testing is still needed.",
       },
     ],
     reflectionTitle: "What I Would Improve Next",
@@ -1113,13 +1135,21 @@ const caseStudiesContent: CaseStudy[] = [
     reflectionNextSteps: [
       "Testing dashboard usability across different operational roles",
       "Refining alert prioritization and escalation systems",
-      "Expanding accessibility reviews for dense dashboard environments",
+      "Reviewing keyboard navigation, visible focus, status labels beyond color, table structure, and chart alternatives in dense dashboards",
       "Improving responsive behavior across tablet and mobile workflows",
       "Iterating further on analytics filtering, reporting systems, and moderation guidance patterns",
     ],
     status: "Supporting systems case study",
     coverStyle: "from-[#e9dac7] via-[#f7f2e8] to-[#d9ddd2]",
     overviewHighlights: [
+      {
+        label: "My role",
+        value: "Solo UX designer and researcher for an academic dashboard concept.",
+      },
+      {
+        label: "Design deliverables",
+        value: "Moderation and campaign flows, dashboard hierarchy, reusable status and analytics components, and interactive Figma prototypes.",
+      },
       {
         label: "Audience",
         value:
@@ -1144,17 +1174,82 @@ const caseStudiesContent: CaseStudy[] = [
   },
 ]
 
+export type FestivalProject = Pick<CaseStudy, "slug" | "title" | "tagline" | "summary"> & {
+  experience: "admin" | "attendee"
+  figmaLinks: { href: string; label: string }[]
+}
+
+export const labrary = {
+  slug: "labrary",
+  title: "LABrary Equipment Checkout",
+  tagline: "A mobile app proposal for borrowing and returning scientific equipment at a community center.",
+  summary:
+    "Volunteers heading into the field need to know what they can borrow. The Community Science Center needs to know which tools are still out and who has them.",
+  prototypeHref: "https://www.figma.com/make/akuTmFlkFUgiSLEFSqMbXF/LABrary-app",
+  revisedHref: "https://www.figma.com/make/w1hryivMByWRlsH4ObtKYf/DSC-598---changes-and-update",
+} as const
+
+export const reflection = {
+  slug: "out-of-reflection",
+  title: "Out of Reflection",
+  tagline: "Designing a browser puzzle where each discovery changes what the player needs to find next.",
+  summary: "I designed a game about unreliable memory. Players compare a room with its reflection. Each correct find clears some blur, restores colour and changes the differences still waiting to be found.",
+  gameHref: "https://nalluridevipriya.github.io/out-of-reflection/",
+} as const
+
+export type PortfolioProject = CaseStudy | FestivalProject | typeof labrary | typeof reflection
+
+const festivalAdmin: FestivalProject = {
+  slug: "music-festival",
+  experience: "admin",
+  title: "Wildbloom Admin Dashboard",
+  tagline: "Managing events, vendors and musical acts across five festival cities.",
+  summary:
+    "As the solo UX designer, I created desktop wireframes so festival organizers could update a lineup, reuse artist profiles across cities and choose what attendees see.",
+  figmaLinks: [
+    {
+      href: "https://www.figma.com/design/bqMoqlO4vwBno9pZsWdMpO/GIT-520_Assignment-2A_Admin-Tool?node-id=0-1&t=v9gEXCgJudL6GKPm-1",
+      label: "View admin tool in Figma",
+    },
+  ],
+}
+
+const festivalAttendee: FestivalProject = {
+  slug: "wildbloom-attendee-app",
+  experience: "attendee",
+  title: "Wildbloom Attendee App",
+  tagline: "Choosing a festival day, comparing passes and getting through the gate.",
+  summary:
+    "For this solo UX project, I created mobile wireframes and an interactive Figma prototype for the Wildbloom Music Festival. The first stop on the 2027 tour was Phoenix, with three days of music across two stages.",
+  figmaLinks: [
+    {
+      href: "https://www.figma.com/design/SH92drOlCD84cigp99zypF/Assignment-4B-Attendee-App-prototype?node-id=0-1&t=jy9fuNJZWz2viF9V-1",
+      label: "View prototype in Figma",
+    },
+    {
+      href: "https://www.figma.com/design/NW1Kf9OJT5zIK7v1nIwetH/Attendee-app-wireframes?node-id=0-1&t=mvrzDNI5vP4917Zu-1",
+      label: "View wireframes in Figma",
+    },
+  ],
+}
+
 const caseStudyDisplayOrder = [
-  "neighborly-pantry-flow",
-  "campus-connect-onboarding",
-  "focus-flow-habit-loop",
+  "healthcare-management-app",
+  "admin-dashboard-and-ad-management",
+  "arizona-science-center",
 ] as const
 
-export const caseStudies: CaseStudy[] = caseStudyDisplayOrder
-  .map((slug) =>
-    caseStudiesContent.find((caseStudy) => caseStudy.slug === slug)
-  )
-  .filter((caseStudy): caseStudy is CaseStudy => caseStudy !== undefined)
+export const caseStudies: PortfolioProject[] = [
+  ...caseStudyDisplayOrder
+    .map((slug) =>
+      caseStudiesContent.find((caseStudy) => caseStudy.slug === slug)
+    )
+    .filter((caseStudy): caseStudy is CaseStudy => caseStudy !== undefined),
+  festivalAdmin,
+  festivalAttendee,
+  labrary,
+  reflection,
+]
 
 export const otherWorks: OtherWork[] = [
   {

@@ -32,13 +32,13 @@ function OtherWorkCard({
           <span className="text-xs font-medium tracking-[0.24em] text-muted-foreground uppercase">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="rounded-full border border-border/60 bg-background/50 px-2.5 py-1 text-[0.625rem] font-medium tracking-[0.04em] text-muted-foreground uppercase backdrop-blur-sm">
+          <span className="rounded-full border border-border/60 bg-background/50 px-2.5 py-1 text-[0.75rem] font-medium tracking-[0.04em] text-muted-foreground uppercase backdrop-blur-sm">
             {work.category}
           </span>
         </div>
 
         <div className="flex flex-col gap-4">
-          <h3 className="w-fit max-w-full rounded-2xl bg-secondary/15 px-4 py-3 font-heading text-[1.875rem] leading-[1.04] tracking-[-0.03em] text-pretty text-foreground transition-transform duration-500 group-hover:scale-[1.02] sm:px-5 sm:py-4 sm:text-[1.875rem] lg:leading-[1.06]">
+          <h3 className="w-fit max-w-full rounded-2xl bg-secondary/15 px-4 py-3 font-heading text-[1.5rem] leading-[1.04] tracking-[-0.03em] text-pretty text-foreground transition-transform duration-500 group-hover:scale-[1.02] sm:px-5 sm:py-4 sm:text-[1.5rem] lg:leading-[1.06]">
             {work.title}
           </h3>
 
@@ -49,7 +49,7 @@ function OtherWorkCard({
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-border/50 pt-4">
-        <p className="text-xs font-medium text-foreground">{work.role}</p>
+        <p className="text-[0.875rem] font-medium text-foreground">{work.role}</p>
         <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-secondary transition-transform duration-300 group-hover:translate-x-0.5">
           View project
           <RiArrowRightUpLine className="size-4" aria-hidden="true" />

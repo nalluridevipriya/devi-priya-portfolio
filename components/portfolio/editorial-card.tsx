@@ -57,7 +57,7 @@ export function EditorialCard({
                 href={chip.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/80 bg-background/90 px-2.5 py-1 text-[0.625rem] font-medium tracking-[0.04em] text-muted-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border/80 bg-background/90 px-2.5 py-1 text-[0.625rem] font-bold tracking-[0.04em] text-muted-foreground transition-colors duration-300 hover:border-primary/40 hover:text-primary"
               >
                 {chip.label ?? "Figma"}
                 <RiArrowRightUpLine className="size-3" />

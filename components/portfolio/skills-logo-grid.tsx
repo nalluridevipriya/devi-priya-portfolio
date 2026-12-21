@@ -18,7 +18,7 @@ export function SkillsLogoGrid({ tools, className }: SkillsLogoGridProps) {
             className="size-10 object-contain transition duration-300 group-hover:scale-105 sm:size-12"
             loading="lazy"
           />
-          <span className="text-center text-xs leading-snug text-muted-foreground">{tool.name}</span>
+          <span className="text-center text-[0.8125rem] leading-snug text-muted-foreground">{tool.name}</span>
         </div>
       ))}
     </div>

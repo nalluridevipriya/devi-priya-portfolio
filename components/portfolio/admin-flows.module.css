@@ -1,0 +1,165 @@
+.detail {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px #271c341c,
+    0 6px 18px #271c340d;
+}
+
+.detail > svg:not(.next) {
+  width: 100%;
+  border-radius: inherit;
+}
+
+.next,
+.narrow {
+  display: none;
+}
+
+.paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.paths circle {
+  fill: var(--primary);
+  stroke: white;
+  stroke-width: 2;
+}
+
+@media (min-width: 961px) {
+  .moderation {
+    aspect-ratio: 1200 / 560;
+  }
+
+  .moderation .detail {
+    position: absolute;
+    width: calc(100% * 560 / 1200);
+    left: 0;
+    top: 0;
+  }
+
+  .moderation .detail:nth-child(2) {
+    left: auto;
+    right: 0;
+  }
+
+  .moderation .detail:nth-child(3) {
+    top: auto;
+    bottom: 0;
+  }
+}
+
+.campaign {
+  margin-inline: auto;
+  scroll-margin-top: 100px;
+}
+
+@media (min-width: 761px), (orientation: landscape) {
+  /* Reserve space for the fixed header, flow heading and caption. */
+  .campaign {
+    aspect-ratio: 1200 / 550;
+    max-width: calc((100svh - 230px) * 1200 / 550);
+  }
+
+  .campaign > span:last-child {
+    bottom: 0;
+  }
+
+  .campaign .detail {
+    position: absolute;
+    width: calc(100% * 560 / 1200);
+    top: calc(100% * 230 / 550);
+  }
+
+  .campaign .detail:first-child {
+    width: 70%;
+    left: 15%;
+    top: 0;
+  }
+
+  .campaign .detail:nth-child(3) {
+    right: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .campaign {
+    max-width: calc((100svh - 112px) * 1200 / 550);
+  }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .campaign {
+    /* Reserve 240px for the surrounding UI and 124px for arrows and zoom. */
+    max-width: max(180px, (100svh - 364px) / 1.197);
+    padding-bottom: 44px;
+  }
+
+  .campaign .paths {
+    display: none;
+  }
+
+  .campaign .detail + .detail {
+    margin-top: 40px;
+  }
+
+  .campaign .detail + .detail .next {
+    display: block;
+  }
+}
+
+.detail + .detail .next {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: calc(50% - 12px);
+  color: var(--primary);
+}
+
+@media (max-width: 960px) {
+  .moderation .detail {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .moderation .paths {
+    display: none;
+  }
+
+  .moderation .detail + .detail {
+    margin-top: 40px;
+  }
+
+  .moderation .detail + .detail .next {
+    display: block;
+  }
+
+  .moderation {
+    padding-bottom: 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  .moderation .detail:nth-child(2) {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}

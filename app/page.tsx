@@ -9,19 +9,16 @@ import { aboutSection, caseStudies, profile } from "@/lib/content/portfolio"
 
 export default function Page() {
   return (
-    <SiteShell>
-      <section className="flex flex-col gap-12 overflow-visible lg:gap-14">
-        <HomeHero profile={profile} />
-      </section>
+    <SiteShell mainClassName="portfolio-home">
+      <HomeHero
+        name={profile.name}
+        photos={aboutSection.photos.flatMap(({ src, alt }) =>
+          src ? [{ src, alt }] : []
+        )}
+      />
 
-      <SectionDivider />
-
-      <section id="work" className="space-y-8">
-        <p className="text-[13px] font-medium tracking-[0.32em] text-primary uppercase">
-          Projects
-        </p>
-
-        <WorkShowcaseGrid caseStudies={caseStudies} />
+      <section id="work" className="pt-0">
+        <WorkShowcaseGrid caseStudies={caseStudies} heading="Case studies" explorerOnly />
       </section>
 
       <SectionDivider />

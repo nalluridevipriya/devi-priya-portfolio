@@ -40,7 +40,7 @@ export function QuantitativeResearchSection({
   return (
     <section className={cn("space-y-10", className)}>
       <div className="max-w-3xl space-y-4">
-        <p className="text-left text-[13px] font-semibold tracking-[0.32em] text-primary uppercase">
+        <p className="text-left text-[0.8125rem] font-semibold tracking-[0.32em] text-primary uppercase">
           {research.observationsHeading ?? "Observations"}
         </p>
         <h2 className="font-heading text-2xl font-light tracking-[-0.03em] text-balance text-foreground">
@@ -75,7 +75,7 @@ function ObservationStat({
 }: QuantitativeResearch["observations"][number]) {
   return (
     <div className="max-w-md space-y-3">
-      <p className="font-heading text-5xl leading-none font-light tracking-[-0.04em] text-primary sm:text-6xl">
+      <p className="font-heading text-[2.25rem] leading-none font-light tracking-[-0.04em] text-primary sm:text-[2.75rem]">
         {value}
       </p>
       <p className="text-base leading-7 text-foreground">
